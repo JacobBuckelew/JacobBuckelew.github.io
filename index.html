@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Jane Smith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --text: #1a1a18;
+      --text-muted: #5c5c58;
+      --text-faint: #9a9993;
+      --bg: #faf9f7;
+      --surface: #f2f1ee;
+      --border: #e2e1dc;
+      --accent: #2d5a8e;
+      --accent-light: #e8f0f9;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e8e7e2;
+        --text-muted: #a8a79f;
+        --text-faint: #6a6960;
+        --bg: #17171a;
+        --surface: #1f1f23;
+        --border: #2e2e34;
+        --accent: #7bafd4;
+        --accent-light: #1a2635;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* LAYOUT */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 2.5rem;
+    }
+
+    /* HERO */
+    #about {
+      padding-top: 6rem;
+      padding-bottom: 5rem;
+    }
+
+    .hero-layout {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    .avatar {
+      flex-shrink: 0;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--text-muted);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-text h1 {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .hero-text .role {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 400;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-text .institution {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text p {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 520px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 400;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* PUBLICATIONS */
+    .pub-year-group { margin-bottom: 3rem; }
+
+    .pub-year {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 2px 1fr;
+      gap: 0 1.25rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pub-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .pub-bar {
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+
+    .pub-item:hover .pub-bar { background: var(--accent); }
+
+    .pub-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 0.3rem;
+    }
+
+    .pub-title a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+
+    .pub-title a:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pub-authors {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .pub-venue {
+      font-size: 13px;
+      color: var(--text-faint);
+      font-style: italic;
+    }
+
+    .pub-venue strong {
+      font-style: normal;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .pub-badges {
+      display: flex;
+      gap: 6px;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .badge-pdf {
+      background: var(--accent-light);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .badge-award {
+      background: #fef3cd;
+      color: #8a6200;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge-award { background: #3a2c00; color: #f5c842; }
+    }
+
+    /* CV */
+    .cv-block { margin-bottom: 2.5rem; }
+
+    .cv-block h3 {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 1rem;
+    }
+
+    .cv-entry {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0 1.5rem;
+      margin-bottom: 1rem;
+      align-items: baseline;
+    }
+
+    .cv-year {
+      font-size: 13px;
+      color: var(--text-faint);
+      padding-top: 2px;
+    }
+
+    .cv-content .cv-title {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .cv-content .cv-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .cv-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 6px;
+      margin-top: 0.5rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .cv-download:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      padding: 1.25rem;
+      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-item .label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-item a, .contact-item p {
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-item a:hover { color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      font-size: 12px;
+      color: var(--text-faint);
+      border-top: 1px solid var(--border);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1.2rem; }
+      .container { padding: 0 1.25rem; }
+      .hero-layout { flex-direction: column; gap: 1.5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cv-entry { grid-template-columns: 80px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#about">Dr. Jane Smith</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="hero-layout">
+      <div class="avatar">JS</div>
+      <div class="hero-text">
+        <p class="role">Assistant Professor of Cognitive Neuroscience</p>
+        <h1>Dr. Jane Smith</h1>
+        <p class="institution">Department of Psychology &amp; Brain Sciences · State University</p>
+        <p>
+          I study how the human brain encodes, consolidates, and retrieves memories across development and aging.
+          My lab uses a combination of neuroimaging, computational modeling, and behavioral methods to understand
+          the neural basis of episodic memory and its decline in aging populations.
+        </p>
+        <div class="tags">
+          <span class="tag">Memory &amp; Cognition</span>
+          <span class="tag">Neuroimaging</span>
+          <span class="tag">Aging</span>
+          <span class="tag">Computational Modeling</span>
+          <span class="tag">fMRI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="container">
+    <p class="section-label">Publications</p>
+
+    <div class="pub-year-group">
+      <p class="pub-year">2024</p>
+
+      <div class="pub-item">
+        <div class="pub-bar"></div>
+        <div>
+          <p class="pub-title">
+            <a href="#">Hippocampal pattern separation predicts memory precision in older adults</a>
+          </p>
+          <p class="pub-authors"><strong>Smith, J.</strong>, Johnson, A., &amp; Lee, K.</p>
+          <p class="pub-venue"><strong>Nature Neuroscience</strong> · 27, 1102–1115</p>
+          <div class="pub-badges">
+            <a href="#" class="badge badge-pdf">PDF</a>
+            <span class="badge badge-award">Best Paper Award</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-bar"></div>
+        <div>
+          <p class="pub-title">
+            <a href="#">A computational account of age-related episodic memory decline</a>
+          </p>
+          <p class="pub-authors"><strong>Smith, J.</strong>, &amp; Brown, R.</p>
+          <p class="pub-venue"><strong>Psychological Review</strong> · 131(2), 445–469</p>
+          <div class="pub-badges">
+            <a href="#" class="badge badge-pdf">PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-year-group">
+      <p class="pub-year">2023</p>
+
+      <div class="pub-item">
+        <div class="pub-bar"></div>
+        <div>
+          <p class="pub-title">
+            <a href="#">Sleep-dependent memory consolidation across the adult lifespan</a>
+          </p>
+          <p class="pub-authors">Lee, K., <strong>Smith, J.</strong>, &amp; Patel, S.</p>
+          <p class="pub-venue"><strong>Journal of Neuroscience</strong> · 43(18), 3201–3218</p>
+          <div class="pub-badges">
+            <a href="#" class="badge badge-pdf">PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-bar"></div>
+        <div>
+          <p class="pub-title">
+            <a href="#">Cortical reinstatement of encoded context supports successful retrieval</a>
+          </p>
+          <p class="pub-authors"><strong>Smith, J.</strong>, Davis, M., Johnson, A., &amp; Brown, R.</p>
+          <p class="pub-venue"><strong>eLife</strong> · 12, e84432</p>
+          <div class="pub-badges">
+            <a href="#" class="badge badge-pdf">PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub-year-group">
+      <p class="pub-year">2022</p>
+
+      <div class="pub-item">
+        <div class="pub-bar"></div>
+        <div>
+          <p class="pub-title">
+            <a href="#">The role of prefrontal-hippocampal coupling in controlled memory retrieval</a>
+          </p>
+          <p class="pub-authors"><strong>Smith, J.</strong></p>
+          <p class="pub-venue"><strong>Cerebral Cortex</strong> · 32(11), 2388–2404</p>
+          <div class="pub-badges">
+            <a href="#" class="badge badge-pdf">PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <div class="container">
+    <p class="section-label">Curriculum Vitae</p>
+
+    <div class="cv-block">
+      <h3>Positions</h3>
+      <div class="cv-entry">
+        <span class="cv-year">2022 –</span>
+        <div class="cv-content">
+          <p class="cv-title">Assistant Professor</p>
+          <p class="cv-sub">Dept. of Psychology &amp; Brain Sciences, State University</p>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2019 – 2022</span>
+        <div class="cv-content">
+          <p class="cv-title">Postdoctoral Fellow</p>
+          <p class="cv-sub">Memory &amp; Aging Lab, Stanford University</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Education</h3>
+      <div class="cv-entry">
+        <span class="cv-year">2019</span>
+        <div class="cv-content">
+          <p class="cv-title">PhD, Cognitive Neuroscience</p>
+          <p class="cv-sub">University of California, Berkeley</p>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2014</span>
+        <div class="cv-content">
+          <p class="cv-title">BA, Psychology (High Honors)</p>
+          <p class="cv-sub">University of Michigan</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Selected Awards</h3>
+      <div class="cv-entry">
+        <span class="cv-year">2024</span>
+        <div class="cv-content">
+          <p class="cv-title">Early Career Award</p>
+          <p class="cv-sub">Cognitive Neuroscience Society</p>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2021</span>
+        <div class="cv-content">
+          <p class="cv-title">NIH K99/R00 Pathway to Independence Award</p>
+          <p class="cv-sub">National Institute on Aging</p>
+        </div>
+      </div>
+    </div>
+
+    <a class="cv-download" href="cv.pdf">
+      ↓ Download full CV (PDF)
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <p class="label">Email</p>
+        <a href="mailto:jane.smith@stateuniversity.edu">jane.smith@stateuniversity.edu</a>
+      </div>
+      <div class="contact-item">
+        <p class="label">Office</p>
+        <p>432 Psychology Building<br>State University, City, ST 12345</p>
+      </div>
+      <div class="contact-item">
+        <p class="label">Google Scholar</p>
+        <a href="#">scholar.google.com/jane-smith</a>
+      </div>
+      <div class="contact-item">
+        <p class="label">Twitter / X</p>
+        <a href="#">@janesmith_neuro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Jane Smith · Built with GitHub Pages
+</footer>
+
+</body>
+</html>
