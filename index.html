@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Jane Smith</title>
+  <title>Jacob Buckelew</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
@@ -45,7 +45,6 @@
       line-height: 1.7;
     }
 
-    /* NAV */
     nav {
       position: sticky;
       top: 0;
@@ -86,7 +85,6 @@
 
     .nav-links a:hover { color: var(--text); }
 
-    /* LAYOUT */
     .container {
       max-width: 760px;
       margin: 0 auto;
@@ -109,7 +107,6 @@
       margin-bottom: 2.5rem;
     }
 
-    /* HERO */
     #about {
       padding-top: 6rem;
       padding-bottom: 5rem;
@@ -128,13 +125,20 @@
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--serif);
       font-size: 28px;
       color: var(--text-muted);
-      letter-spacing: -0.02em;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .hero-text h1 {
@@ -183,7 +187,41 @@
       color: var(--text-muted);
     }
 
-    /* PUBLICATIONS */
+    .news-list { list-style: none; }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0 1.5rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .news-item:last-child { border-bottom: none; }
+
+    .news-date {
+      font-size: 12px;
+      color: var(--text-faint);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .news-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .news-text a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .news-text a:hover { border-color: var(--accent); }
+
     .pub-year-group { margin-bottom: 3rem; }
 
     .pub-year {
@@ -266,26 +304,21 @@
       font-weight: 500;
     }
 
-    .badge-pdf {
+    .badge-link {
       background: var(--accent-light);
       color: var(--accent);
       text-decoration: none;
     }
 
-    .badge-award {
-      background: #fef3cd;
-      color: #8a6200;
+    .badge-forthcoming {
+      background: var(--surface);
+      color: var(--text-faint);
+      border: 1px solid var(--border);
     }
 
-    @media (prefers-color-scheme: dark) {
-      .badge-award { background: #3a2c00; color: #f5c842; }
-    }
-
-    /* CV */
     .cv-block { margin-bottom: 2.5rem; }
 
     .cv-block h3 {
-      font-family: var(--serif);
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.06em;
@@ -296,7 +329,7 @@
 
     .cv-entry {
       display: grid;
-      grid-template-columns: 100px 1fr;
+      grid-template-columns: 120px 1fr;
       gap: 0 1.5rem;
       margin-bottom: 1rem;
       align-items: baseline;
@@ -338,7 +371,6 @@
       border-color: var(--accent);
     }
 
-    /* CONTACT */
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -370,7 +402,6 @@
 
     .contact-item a:hover { color: var(--accent); }
 
-    /* FOOTER */
     footer {
       text-align: center;
       padding: 2.5rem;
@@ -379,23 +410,23 @@
       border-top: 1px solid var(--border);
     }
 
-    /* RESPONSIVE */
     @media (max-width: 600px) {
       nav { padding: 0 1rem; }
       .nav-links { gap: 1.2rem; }
       .container { padding: 0 1.25rem; }
       .hero-layout { flex-direction: column; gap: 1.5rem; }
       .contact-grid { grid-template-columns: 1fr; }
-      .cv-entry { grid-template-columns: 80px 1fr; }
+      .cv-entry { grid-template-columns: 90px 1fr; }
     }
   </style>
 </head>
 <body>
 
 <nav>
-  <a class="nav-name" href="#about">Dr. Jane Smith</a>
+  <a class="nav-name" href="#about">Jacob Buckelew</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#news">News</a></li>
     <li><a href="#publications">Publications</a></li>
     <li><a href="#cv">CV</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -406,25 +437,57 @@
 <section id="about">
   <div class="container">
     <div class="hero-layout">
-      <div class="avatar">JS</div>
+      <div class="avatar">
+        <!-- Save your photo as photo.jpg in the same folder as index.html -->
+        <img src="photo.jpg" alt="Jacob Buckelew" onerror="this.style.display='none'; this.parentElement.innerHTML='JB';" />
+      </div>
       <div class="hero-text">
-        <p class="role">Assistant Professor of Cognitive Neuroscience</p>
-        <h1>Dr. Jane Smith</h1>
-        <p class="institution">Department of Psychology &amp; Brain Sciences · State University</p>
+        <p class="role">Graduate Research Assistant</p>
+        <h1>Jacob Buckelew</h1>
+        <p class="institution">Institute for Software-Integrated Systems · Vanderbilt University</p>
         <p>
-          I study how the human brain encodes, consolidates, and retrieves memories across development and aging.
-          My lab uses a combination of neuroimaging, computational modeling, and behavioral methods to understand
-          the neural basis of episodic memory and its decline in aging populations.
+          I am a PhD student in Computer Science at Vanderbilt University, advised by
+          Prof. Abhishek Dubey. My research focuses on the resilience, robustness, and scalability
+          of AI systems for Cyber-Physical Systems — including spatiotemporal anomaly detection
+          in multivariate time series and neural combinatorial optimization for real-world
+          decision-making. Application domains include the smart grid, water distribution networks,
+          and AI-driven transit scheduling.
         </p>
         <div class="tags">
-          <span class="tag">Memory &amp; Cognition</span>
-          <span class="tag">Neuroimaging</span>
-          <span class="tag">Aging</span>
-          <span class="tag">Computational Modeling</span>
-          <span class="tag">fMRI</span>
+          <span class="tag">Cyber-Physical Systems</span>
+          <span class="tag">Anomaly Detection</span>
+          <span class="tag">Neural Combinatorial Optimization</span>
+          <span class="tag">Smart Grid</span>
+          <span class="tag">Diffusion Models</span>
+          <span class="tag">Smart Mobility</span>
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <p class="section-label">News</p>
+    <ul class="news-list">
+      <li class="news-item">
+        <span class="news-date">Apr 2026</span>
+        <p class="news-text">Received the <strong>SIGBED Student Travel Award</strong> to attend <a href="https://cpsiotweek.neslab.it/" target="_blank">CPS-IoT Week 2026</a>.</p>
+      </li>
+      <li class="news-item">
+        <span class="news-date">Apr 2026</span>
+        <p class="news-text">Paper accepted at <strong>ICCPS 2026</strong>: "WENFlow: Scalable Attention for Unsupervised Spatiotemporal Anomaly Detection in High-Dimensional Cyber-Physical Systems."</p>
+      </li>
+      <li class="news-item">
+        <span class="news-date">2025</span>
+        <p class="news-text">Paper accepted at <strong>IEEE SMARTCOMP 2025</strong>: "TRACE: Traffic Response Anomaly Capture Engine for Localization of Traffic Incidents."</p>
+      </li>
+      <li class="news-item">
+        <span class="news-date">Jun 2023</span>
+        <p class="news-text">Presented at the <strong>9th IEEE International Conference on Smart Computing</strong> (SMARTCOMP 2023) in Nashville, TN.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -434,65 +497,42 @@
     <p class="section-label">Publications</p>
 
     <div class="pub-year-group">
-      <p class="pub-year">2024</p>
-
+      <p class="pub-year">2026</p>
       <div class="pub-item">
         <div class="pub-bar"></div>
         <div>
-          <p class="pub-title">
-            <a href="#">Hippocampal pattern separation predicts memory precision in older adults</a>
-          </p>
-          <p class="pub-authors"><strong>Smith, J.</strong>, Johnson, A., &amp; Lee, K.</p>
-          <p class="pub-venue"><strong>Nature Neuroscience</strong> · 27, 1102–1115</p>
+          <p class="pub-title">WENFlow: Scalable Attention for Unsupervised Spatiotemporal Anomaly Detection in High-Dimensional Cyber-Physical Systems</p>
+          <p class="pub-authors"><strong>Buckelew, J.</strong>, Talusan, J. P., Sivaramakrishnan, V., Mukhopadhyay, A., Srivastava, A., and Dubey, A.</p>
+          <p class="pub-venue"><strong>HSCC/ICCPS 2026</strong> · 29th ACM International Conference on Hybrid Systems: Computation and Control / 17th ACM/IEEE International Conference on Cyber-Physical Systems</p>
           <div class="pub-badges">
-            <a href="#" class="badge badge-pdf">PDF</a>
-            <span class="badge badge-award">Best Paper Award</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-bar"></div>
-        <div>
-          <p class="pub-title">
-            <a href="#">A computational account of age-related episodic memory decline</a>
-          </p>
-          <p class="pub-authors"><strong>Smith, J.</strong>, &amp; Brown, R.</p>
-          <p class="pub-venue"><strong>Psychological Review</strong> · 131(2), 445–469</p>
-          <div class="pub-badges">
-            <a href="#" class="badge badge-pdf">PDF</a>
+            <span class="badge badge-forthcoming">To appear</span>
           </div>
         </div>
       </div>
     </div>
 
     <div class="pub-year-group">
-      <p class="pub-year">2023</p>
-
+      <p class="pub-year">2025</p>
       <div class="pub-item">
         <div class="pub-bar"></div>
         <div>
-          <p class="pub-title">
-            <a href="#">Sleep-dependent memory consolidation across the adult lifespan</a>
-          </p>
-          <p class="pub-authors">Lee, K., <strong>Smith, J.</strong>, &amp; Patel, S.</p>
-          <p class="pub-venue"><strong>Journal of Neuroscience</strong> · 43(18), 3201–3218</p>
-          <div class="pub-badges">
-            <a href="#" class="badge badge-pdf">PDF</a>
-          </div>
+          <p class="pub-title">TRACE: Traffic Response Anomaly Capture Engine for Localization of Traffic Incidents</p>
+          <p class="pub-authors">Zulqarnain, A., <strong>Buckelew, J.</strong>, Talusan, J., Mukhopadhyay, A., and Dubey, A.</p>
+          <p class="pub-venue"><strong>IEEE SMARTCOMP 2025</strong> · IEEE International Conference on Smart Computing</p>
         </div>
       </div>
+    </div>
 
+    <div class="pub-year-group">
+      <p class="pub-year">2023</p>
       <div class="pub-item">
         <div class="pub-bar"></div>
         <div>
-          <p class="pub-title">
-            <a href="#">Cortical reinstatement of encoded context supports successful retrieval</a>
-          </p>
-          <p class="pub-authors"><strong>Smith, J.</strong>, Davis, M., Johnson, A., &amp; Brown, R.</p>
-          <p class="pub-venue"><strong>eLife</strong> · 12, e84432</p>
+          <p class="pub-title">Synchrophasor Data Event Detection using Unsupervised Wavelet Convolutional Autoencoders</p>
+          <p class="pub-authors"><strong>Buckelew, J.</strong>, Basumallik, S., Sivaramakrishnan, V., Mukhopadhyay, A., Srivastava, A. K., and Dubey, A.</p>
+          <p class="pub-venue"><strong>IEEE SMARTCOMP 2023</strong> · pp. 326–331 · DOI: 10.1109/SMARTCOMP58114.2023.00080</p>
           <div class="pub-badges">
-            <a href="#" class="badge badge-pdf">PDF</a>
+            <a href="https://doi.org/10.1109/SMARTCOMP58114.2023.00080" class="badge badge-link" target="_blank">DOI</a>
           </div>
         </div>
       </div>
@@ -500,17 +540,26 @@
 
     <div class="pub-year-group">
       <p class="pub-year">2022</p>
+      <div class="pub-item">
+        <div class="pub-bar"></div>
+        <div>
+          <p class="pub-title">Predictive modeling of drop impact force on concave targets</p>
+          <p class="pub-authors">Dickerson, A. K., Alam, M. D., <strong>Buckelew, J.</strong>, Boyum, N., and Turgut, D.</p>
+          <p class="pub-venue"><strong>Physics of Fluids</strong> · 34(10): 102112 · DOI: 10.1063/5.0116795</p>
+          <div class="pub-badges">
+            <a href="https://doi.org/10.1063/5.0116795" class="badge badge-link" target="_blank">DOI</a>
+          </div>
+        </div>
+      </div>
 
       <div class="pub-item">
         <div class="pub-bar"></div>
         <div>
-          <p class="pub-title">
-            <a href="#">The role of prefrontal-hippocampal coupling in controlled memory retrieval</a>
-          </p>
-          <p class="pub-authors"><strong>Smith, J.</strong></p>
-          <p class="pub-venue"><strong>Cerebral Cortex</strong> · 32(11), 2388–2404</p>
+          <p class="pub-title">Finding Optimal Cayley Map Embeddings Using Genetic Algorithms</p>
+          <p class="pub-authors"><strong>Buckelew, J.</strong></p>
+          <p class="pub-venue"><strong>Honors Program Theses</strong> · Rollins College · No. 176</p>
           <div class="pub-badges">
-            <a href="#" class="badge badge-pdf">PDF</a>
+            <a href="https://scholarship.rollins.edu/honors/176" class="badge badge-link" target="_blank">Link</a>
           </div>
         </div>
       </div>
@@ -525,62 +574,119 @@
     <p class="section-label">Curriculum Vitae</p>
 
     <div class="cv-block">
-      <h3>Positions</h3>
-      <div class="cv-entry">
-        <span class="cv-year">2022 –</span>
-        <div class="cv-content">
-          <p class="cv-title">Assistant Professor</p>
-          <p class="cv-sub">Dept. of Psychology &amp; Brain Sciences, State University</p>
-        </div>
-      </div>
-      <div class="cv-entry">
-        <span class="cv-year">2019 – 2022</span>
-        <div class="cv-content">
-          <p class="cv-title">Postdoctoral Fellow</p>
-          <p class="cv-sub">Memory &amp; Aging Lab, Stanford University</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="cv-block">
       <h3>Education</h3>
       <div class="cv-entry">
-        <span class="cv-year">2019</span>
+        <span class="cv-year">2022 – Present</span>
         <div class="cv-content">
-          <p class="cv-title">PhD, Cognitive Neuroscience</p>
-          <p class="cv-sub">University of California, Berkeley</p>
+          <p class="cv-title">PhD in Computer Science</p>
+          <p class="cv-sub">Vanderbilt University · GPA: 3.97 · Advisor: Prof. Abhishek Dubey</p>
         </div>
       </div>
       <div class="cv-entry">
-        <span class="cv-year">2014</span>
+        <span class="cv-year">2022</span>
         <div class="cv-content">
-          <p class="cv-title">BA, Psychology (High Honors)</p>
-          <p class="cv-sub">University of Michigan</p>
+          <p class="cv-title">BA in Computer Science and Mathematics, Summa Cum Laude</p>
+          <p class="cv-sub">Rollins College · GPA: 3.98</p>
         </div>
       </div>
     </div>
 
     <div class="cv-block">
-      <h3>Selected Awards</h3>
+      <h3>Research Experience</h3>
       <div class="cv-entry">
-        <span class="cv-year">2024</span>
+        <span class="cv-year">2022 – Present</span>
         <div class="cv-content">
-          <p class="cv-title">Early Career Award</p>
-          <p class="cv-sub">Cognitive Neuroscience Society</p>
+          <p class="cv-title">Graduate Research Assistant</p>
+          <p class="cv-sub">Institute for Software-Integrated Systems, Vanderbilt University · PI: Prof. Abhishek Dubey</p>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2021 – 2022</span>
+        <div class="cv-content">
+          <p class="cv-title">Honors Thesis Researcher</p>
+          <p class="cv-sub">Rollins College · PI: Prof. Mark Anderson</p>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">Summer 2021</span>
+        <div class="cv-content">
+          <p class="cv-title">NSF REU — Internet of Things</p>
+          <p class="cv-sub">University of Central Florida · PIs: Prof. Damla Turgut &amp; Prof. Andrew Dickerson</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Teaching</h3>
+      <div class="cv-entry">
+        <span class="cv-year">Spring 2023</span>
+        <div class="cv-content">
+          <p class="cv-title">Teaching Assistant — CS2212 Discrete Structures</p>
+          <p class="cv-sub">Vanderbilt University</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Awards &amp; Grants</h3>
+      <div class="cv-entry">
+        <span class="cv-year">2026</span>
+        <div class="cv-content">
+          <p class="cv-title">SIGBED Student Travel Award</p>
+          <p class="cv-sub">Merit-based award supporting participation in CPS-IoT Week 2026</p>
         </div>
       </div>
       <div class="cv-entry">
         <span class="cv-year">2021</span>
         <div class="cv-content">
-          <p class="cv-title">NIH K99/R00 Pathway to Independence Award</p>
-          <p class="cv-sub">National Institute on Aging</p>
+          <p class="cv-title">Junior Award for Outstanding Achievement in Computer Science</p>
+          <p class="cv-sub">Rollins College</p>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2020 – 2021</span>
+        <div class="cv-content">
+          <p class="cv-title">Archibald Granville Bush Award</p>
+          <p class="cv-sub">Rollins College Division of Science and Mathematics</p>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2018 – 2021</span>
+        <div class="cv-content">
+          <p class="cv-title">President's List</p>
+          <p class="cv-sub">Rollins College</p>
         </div>
       </div>
     </div>
 
-    <a class="cv-download" href="cv.pdf">
-      ↓ Download full CV (PDF)
-    </a>
+    <div class="cv-block">
+      <h3>Service</h3>
+      <div class="cv-entry">
+        <span class="cv-year">2024</span>
+        <div class="cv-content">
+          <p class="cv-title">Reviewer — KDD 2024</p>
+          <p class="cv-sub">30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <h3>Professional Affiliations</h3>
+      <div class="cv-entry">
+        <span class="cv-year">2022 – Present</span>
+        <div class="cv-content"><p class="cv-title">IEEE Student Member</p></div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2025 – Present</span>
+        <div class="cv-content"><p class="cv-title">ACM Student Member</p></div>
+      </div>
+      <div class="cv-entry">
+        <span class="cv-year">2026 – Present</span>
+        <div class="cv-content"><p class="cv-title">SIGBED Member</p></div>
+      </div>
+    </div>
+
+    <a class="cv-download" href="cv.pdf">↓ Download full CV (PDF)</a>
 
   </div>
 </section>
@@ -592,27 +698,27 @@
     <div class="contact-grid">
       <div class="contact-item">
         <p class="label">Email</p>
-        <a href="mailto:jane.smith@stateuniversity.edu">jane.smith@stateuniversity.edu</a>
+        <a href="/cdn-cgi/l/email-protection#e882898b878ac68a9d8b838d848d9fa89e89868c8d9a8a81849cc68d8c9d"><span class="__cf_email__" data-cfemail="3b515a58545915594e58505e575e4c7b4d5a555f5e495952574f155e5f4e">[email&#160;protected]</span></a>
       </div>
       <div class="contact-item">
-        <p class="label">Office</p>
-        <p>432 Psychology Building<br>State University, City, ST 12345</p>
+        <p class="label">Phone</p>
+        <p>407-799-8678</p>
       </div>
       <div class="contact-item">
         <p class="label">Google Scholar</p>
-        <a href="#">scholar.google.com/jane-smith</a>
+        <!-- Replace # with your actual Google Scholar URL -->
+        <a href="#" target="_blank">Google Scholar Profile</a>
       </div>
       <div class="contact-item">
-        <p class="label">Twitter / X</p>
-        <a href="#">@janesmith_neuro</a>
+        <p class="label">LinkedIn</p>
+        <!-- Replace # with your actual LinkedIn URL -->
+        <a href="#" target="_blank">LinkedIn Profile</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  &copy; 2026 Jane Smith · Built with GitHub Pages
-</footer>
-
-</body>
-</html>
+      <div class="contact-item">
+        <p class="label">ORCID</p>
+        <!-- Replace # with your actual ORCID URL -->
+        <a href="#" target="_blank">ORCID Profile</a>
+      </div>
+      <div class="contact-item">
+        <p class="label">Lab</p>
+        <a href="https://scopelab.ai" target="_bl
